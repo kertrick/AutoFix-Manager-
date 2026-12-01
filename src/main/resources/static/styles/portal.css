@@ -1,0 +1,7 @@
+/* styles/portal.css */
+.portal-search { display: flex; gap: 10px; }
+.portal-search input { flex: 1; }
+
+@media (max-width: 700px) {
+  .portal-search { flex-direction: column; }
+}

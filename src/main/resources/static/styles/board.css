@@ -1,0 +1,9 @@
+/* styles/board.css */
+.cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+.col { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; min-height: 220px; }
+.order-card { background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; margin-top: 8px; font-size: 13px; }
+.order-card select { width: 100%; margin-top: 8px; padding: 6px; }
+
+@media (max-width: 700px) {
+  .cols { grid-template-columns: 1fr; }
+}

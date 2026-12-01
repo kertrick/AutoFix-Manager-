@@ -1,0 +1,31 @@
+<!-- pages/board.html -->
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoFix Manager — Tablica napraw</title>
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/board.css">
+</head>
+<body>
+  <nav class="nav">
+    <strong>🔧 AutoFix Manager</strong>
+    <div>
+      <a href="../index.html">Nowe zgłoszenie</a>
+      <a href="./board.html" class="active">Tablica napraw</a>
+      <a href="./portal.html">Portal klienta</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="box">
+      <h2>Tablica napraw</h2>
+      <div id="boardCols" class="cols"></div>
+    </section>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/board.js"></script>
+</body>
+</html>
