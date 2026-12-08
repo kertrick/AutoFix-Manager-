@@ -1,0 +1,33 @@
+package com.autofix.controller;
+
+import com.autofix.dto.CreateOrderItemRequest;
+import com.autofix.dto.OrderItemResponse;
+import com.autofix.service.OrderItemService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/orders/{orderId}/items")
+public class OrderItemController {
+
+    private OrderItemService orderItemService;
+
+    public OrderItemController(OrderItemService orderItemService) {
+        this.orderItemService = orderItemService;
+    }
+
+    @PostMapping
+    public ResponseEntity<OrderItemResponse> addItem(@PathVariable Long orderId, @Valid @RequestBody CreateOrderItemRequest request) {
+        OrderItemResponse item = orderItemService.addItem(orderId, request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(item);
+    }
+
+    @GetMapping
+    public List<OrderItemResponse> getItems(@PathVariable Long orderId) {
+        return orderItemService.getItems(orderId);
+    }
+}
