@@ -1,6 +1,7 @@
 package com.autofix.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
 
 @Entity
 public class Vehicle {
@@ -18,7 +19,8 @@ public class Vehicle {
     @Column(nullable = false)
     private String model;
 
-    @Column(unique = true, nullable = false, length = 17)
+    @Column(unique = true, nullable = false)
+    @Size(min = 17, max = 17)
     private String vin;
 
     @Column(unique = true, nullable = false)

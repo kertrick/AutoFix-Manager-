@@ -16,6 +16,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.security.SecureRandom;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -117,13 +120,17 @@ import java.util.Optional;
     }
 
     @Transactional
-    public List<OrderResponse> getOrders(RepairStatus status) {
+    public List<OrderResponse> getOrders(RepairStatus status, LocalDate from, LocalDate to) {
         List<Order> orders;
-        if (status == null) {
-            orders = orderRepository.findAll();
-        } else {
-            orders = orderRepository.findByStatus(status);
-        }
+        if (status != null && from != null && to != null) {
+            orders = orderRepository.findByStatusAndCreatedAtBetween(status, from.atStartOfDay(), to.atTime(LocalTime.MAX));
+        } else if (from != null && to != null) {
+                orders = orderRepository.findByCreatedAtBetween(from.atStartOfDay(), to.atTime(LocalTime.MAX));
+            } else if (status != null) {
+                    orders = orderRepository.findByStatus(status);
+                } else {
+                    orders = orderRepository.findAll();
+                }
 
         List<OrderResponse> result = new ArrayList<>();
         for (Order order : orders) {

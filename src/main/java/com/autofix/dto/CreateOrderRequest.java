@@ -1,9 +1,6 @@
 package com.autofix.dto;
 
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 
 public class CreateOrderRequest {
 
@@ -11,6 +8,8 @@ public class CreateOrderRequest {
     private String customerName;
 
     @NotBlank
+    @Pattern(regexp = "^\\+?[0-9]+$", message = "Only numbers")
+    @Size(min = 9, max = 16, message = "phone must have 9-15 digits")
     private String phoneNumber;
 
     @NotBlank
@@ -20,7 +19,7 @@ public class CreateOrderRequest {
     private String model;
 
     @NotBlank
-    @Size(min = 17, max = 17)
+    @Pattern(regexp = "[A-HJ-NPR-Z0-9]{17}")
     private String vin;
 
     @NotBlank
