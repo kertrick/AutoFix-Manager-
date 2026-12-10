@@ -1,0 +1,8 @@
+/* styles/order.css */
+.order-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.order-form textarea,
+.order-form button { grid-column: 1 / -1; }
+
+@media (max-width: 700px) {
+  .order-form { grid-template-columns: 1fr; }
+}

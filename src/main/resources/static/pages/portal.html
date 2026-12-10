@@ -1,0 +1,35 @@
+<!-- pages/portal.html -->
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoFix Manager — Portal klienta</title>
+  <link rel="stylesheet" href="../styles/base.css">
+  <link rel="stylesheet" href="../styles/portal.css">
+</head>
+<body>
+  <nav class="nav">
+    <strong>🔧 AutoFix Manager</strong>
+    <div>
+      <a href="../index.html">Nowe zgłoszenie</a>
+      <a href="./board.html">Tablica napraw</a>
+      <a href="./portal.html" class="active">Portal klienta</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section class="box">
+      <h2>Portal klienta</h2>
+      <form id="portalForm" class="portal-search">
+        <input id="codeInput" placeholder="Kod zgłoszenia, np. AFX-12345" required>
+        <button type="submit">Sprawdź</button>
+      </form>
+      <div id="portalInfo" class="msg"></div>
+    </section>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/portal.js"></script>
+</body>
+</html>
