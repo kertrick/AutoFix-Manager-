@@ -74,4 +74,36 @@ public class OrderItemService {
         response.setTotal(item.getUnitPrice().multiply(BigDecimal.valueOf(item.getQuantity())));
         return response;
     }
+
+    private OrderItem findItem(Long orderId, Long itemId) {
+        Optional<OrderItem> found = orderItemRepository.findById(itemId);
+        if (found.isEmpty()) {
+            throw new NotFoundException("Item with this id " + itemId + " not found");
+        }
+
+        OrderItem item = found.get();
+        if (!item.getOrder().getId().equals(orderId)) {
+            throw new NotFoundException("Item not found in this order");
+        }
+
+        return item;
+    }
+
+    @Transactional
+    public OrderItemResponse updateItem(Long orderId, Long itemId, CreateOrderItemRequest request) {
+        OrderItem item = findItem(orderId, itemId);
+        item.setType(request.getType());
+        item.setName(request.getName());
+        item.setQuantity(request.getQuantity());
+        item.setUnitPrice(request.getUnitPrice());
+        item = orderItemRepository.save(item);
+
+        return toResponse(item);
+    }
+
+    @Transactional
+    public void deleteItem(Long orderId, Long itemId) {
+        OrderItem item = findItem(orderId , itemId);
+        orderItemRepository.delete(item);
+    }
 }

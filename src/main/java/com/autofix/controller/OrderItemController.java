@@ -30,4 +30,15 @@ public class OrderItemController {
     public List<OrderItemResponse> getItems(@PathVariable Long orderId) {
         return orderItemService.getItems(orderId);
     }
+
+    @PutMapping("/{itemId}")
+    public OrderItemResponse updateItem(@PathVariable Long orderId, @PathVariable Long itemId, @Valid @RequestBody CreateOrderItemRequest request) {
+        return orderItemService.updateItem(orderId, itemId, request);
+    }
+
+    @DeleteMapping("/{itemId}")
+    public ResponseEntity<Void> deleteItem(@PathVariable Long orderId, @PathVariable Long itemId) {
+        orderItemService.deleteItem(orderId, itemId);
+        return ResponseEntity.noContent().build();
+    }
 }
