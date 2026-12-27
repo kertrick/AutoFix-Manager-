@@ -2,7 +2,9 @@ package com.autofix.service;
 
 import com.autofix.dto.CreateOrderItemRequest;
 import com.autofix.dto.OrderItemResponse;
+import com.autofix.dto.OrderSummaryResponse;
 import com.autofix.exception.NotFoundException;
+import com.autofix.model.ItemType;
 import com.autofix.model.Order;
 import com.autofix.model.OrderItem;
 import com.autofix.repository.OrderItemRepository;
@@ -105,5 +107,40 @@ public class OrderItemService {
     public void deleteItem(Long orderId, Long itemId) {
         OrderItem item = findItem(orderId , itemId);
         orderItemRepository.delete(item);
+    }
+
+    @Transactional(readOnly = true)
+    public OrderSummaryResponse getSummary(Long orderId) {
+        Optional<Order> found = orderRepository.findById(orderId);
+
+        if (found.isEmpty()) {
+            throw new NotFoundException("Order with id " + orderId + " not found");
+        }
+
+        BigDecimal partsTotal = BigDecimal.ZERO;
+        BigDecimal laborTotal = BigDecimal.ZERO;
+        BigDecimal total = BigDecimal.ZERO;
+
+        List<OrderItem> items = orderItemRepository.findByOrderId(orderId);
+        List<OrderItemResponse> itemResponses = new ArrayList<>();
+
+        for (OrderItem item : items) {
+            OrderItemResponse response = toResponse(item);
+            itemResponses.add(response);
+            if (item.getType() == ItemType.PART) {
+                partsTotal = partsTotal.add(response.getTotal());
+            } else {
+                laborTotal = laborTotal.add(response.getTotal());
+            }
+        }
+        total = partsTotal.add(laborTotal);
+
+        OrderSummaryResponse summary = new OrderSummaryResponse();
+        summary.setOrderId(orderId);
+        summary.setItems(itemResponses);
+        summary.setPartsTotal(partsTotal);
+        summary.setLaborTotal(laborTotal);
+        summary.setTotal(total);
+        return summary;
     }
 }
