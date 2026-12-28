@@ -1,29 +1,40 @@
 // js/board.js
-function renderBoard() {
-  const orders = loadOrders();
+async function renderBoard() {
   const wrap = document.getElementById('boardCols');
+  let orders;
+  try {
+    orders = await api('/api/orders');
+  } catch (err) {
+    wrap.textContent = `❌ ${err.message}`;
+    return;
+  }
   wrap.innerHTML = '';
 
-  STATUSES.forEach((status) => {
+  Object.entries(STATUSES).forEach(([status, label]) => {
     const col = document.createElement('div');
     col.className = 'col';
-    col.innerHTML = `<strong>${status}</strong>`;
+    col.innerHTML = `<strong>${label}</strong>`;
 
     orders
       .filter((order) => order.status === status)
       .forEach((order) => {
         const card = document.createElement('div');
         card.className = 'order-card';
-        card.innerHTML = `<div><strong>${order.code}</strong> • ${order.car}</div><div>${order.issue}</div>`;
+        const car = `${order.brand} ${order.model} (${order.registrationNumber})`;
+        card.innerHTML = `<div><strong>${escapeHtml(order.accessCode)}</strong> • ${escapeHtml(car)}</div><div>${escapeHtml(order.faultDescription)}</div>`;
 
         const select = document.createElement('select');
-        STATUSES.forEach((opt) => {
-          select.add(new Option(opt, opt, opt === order.status, opt === order.status));
+        Object.entries(STATUSES).forEach(([value, text]) => {
+          select.add(new Option(text, value, value === order.status, value === order.status));
         });
 
-        select.addEventListener('change', () => {
-          order.status = select.value;
-          saveOrders(orders);
+        select.addEventListener('change', async () => {
+          select.disabled = true;
+          try {
+            await api(`/api/orders/${order.id}/status`, 'PATCH', { status: select.value });
+          } catch (err) {
+            alert(err.message);
+          }
           renderBoard();
         });
 
