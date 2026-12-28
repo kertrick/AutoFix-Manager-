@@ -3,7 +3,6 @@ package com.autofix.controller;
 import com.autofix.dto.CreateOrderItemRequest;
 import com.autofix.dto.OrderItemResponse;
 import com.autofix.dto.OrderSummaryResponse;
-import com.autofix.model.OrderItem;
 import com.autofix.service.OrderItemService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
